@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can Fasiha Eat This?</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">
+            🍓 Fasiha Food 
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Checklist</a>
+            <a href="foods.html">Safe Foods</a>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <div class="card">
+
+    <h1 id="title">🍓 Food Checker 🍓</h1>
+
+    <p id="question">
+        Does it have chicken?
+    </p>
+
+    <div class="buttons" id="buttons">
+        <button class="yes-btn" onclick="answerYes()">
+            Yes ✅
+        </button>
+
+        <button class="no-btn" onclick="answerNo()">
+            No ❌
+        </button>
+    </div>
+
+    <div id="messageBox" style="display:none;">
+        <h2 id="messageTitle"></h2>
+
+        <p id="messageText"></p>
+
+        <button class="back-btn" id="continueBtn">
+            Continue 💖
+        </button>
+    </div>
+
+</div>
+    </main>
+
+<script>
+    const questions = [
+        {
+            question: "🍗 Does it have chicken?",
+            safeMessage: "YAYYY, Let's check more! 💕"
+        },
+        {
+            question: "🦐 Does it have any seafood?",
+            safeMessage: "WOWWWWW, Okiii sikit lagi! ✨"
+        },
+        {
+            question: "🥩 Does it have any beef?",
+            safeMessage: "Awesomeee! Let's see more. 🐻💖"
+        }
+    ];
+
+    let currentQuestion = 0;
+
+    const questionText = document.getElementById("question");
+    const buttons = document.getElementById("buttons");
+
+    const messageBox = document.getElementById("messageBox");
+    const messageTitle = document.getElementById("messageTitle");
+    const messageText = document.getElementById("messageText");
+
+    const continueBtn = document.getElementById("continueBtn");
+
+    function answerYes() {
+        buttons.style.display = "none";
+
+        messageTitle.textContent = "⚠️Oh no!";
+        messageText.textContent =
+            "This food contains something you cannot eat.";
+
+        messageBox.style.display = "block";
+
+        continueBtn.textContent = "🔄 Check Another Food";
+
+        continueBtn.onclick = resetQuiz;
+    }
+
+    function answerNo() {
+        buttons.style.display = "none";
+
+        messageTitle.textContent = "🎉 Good news!";
+        messageText.textContent =
+            questions[currentQuestion].safeMessage;
+
+        messageBox.style.display = "block";
+
+        if (currentQuestion < questions.length - 1) {
+            continueBtn.textContent = "Continue ➜";
+
+            continueBtn.onclick = function () {
+                currentQuestion++;
+
+                questionText.textContent =
+                    questions[currentQuestion].question;
+
+                messageBox.style.display = "none";
+                buttons.style.display = "flex";
+            };
+        } else {
+            messageText.textContent =
+                "🎊 This food is Boyfriend approved! Eat tto! ENJOYYYYYYY 💖🐻";
+
+            continueBtn.textContent = "🔄 Do you have anything else you would want to check tto?";
+
+            continueBtn.onclick = resetQuiz;
+        }
+    }
+
+    function resetQuiz() {
+        currentQuestion = 0;
+
+        questionText.textContent =
+            questions[currentQuestion].question;
+
+        messageBox.style.display = "none";
+        buttons.style.display = "flex";
+    }
+</script>
+
+</body>
+</html>
